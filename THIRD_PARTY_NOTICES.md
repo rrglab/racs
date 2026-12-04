@@ -6,7 +6,7 @@ No third-party source code or specification text is currently included.
 
 ## External projects not included
 
-The external Agent Control Standard project and the archived `nsolland/ACS` repository are not dependencies of RACS and are not incorporated into this specification.
+The external Agent Control Standard project and archived internal reference material are not dependencies of RACS and are not incorporated into this specification.
 
 Any future third-party material must be listed here with:
 
