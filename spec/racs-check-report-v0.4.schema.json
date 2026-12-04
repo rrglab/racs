@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://racs.dev/schema/0.4/racs-check-report.schema.json",
+  "title": "RACS Check Report (input only) v0.4",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "action_digest",
+    "checks",
+    "findings",
+    "suggestions",
+    "signed",
+    "authority",
+    "permit"
+  ],
+  "properties": {
+    "kind": {
+      "const": "racs.check_report.v1"
+    },
+    "action_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "checks": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9_]+$"
+      },
+      "additionalProperties": {
+        "enum": [
+          "PASS",
+          "FAIL",
+          "UNKNOWN"
+        ]
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "suggestions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "signed": {
+      "const": false
+    },
+    "authority": {
+      "const": "NONE"
+    },
+    "permit": {
+      "type": "null"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+jsonschema>=4.21
+jsoncanon>=0.2.3
+pytest>=7
